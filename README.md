@@ -1,48 +1,58 @@
-# 11M 的策略模型
+# An 11M-Parameter ACT Policy for Bimanual Manipulation
 
-四项任务改编自 [RoboParty 的 INTACT-Zero 研究演示](https://roboparty.github.io/INTACT-Zero/)。我们在 MuJoCo 中统一使用双臂 PiPER，完成字母积木排列、魔方转面、双笔入杯和左耳机入仓。
+We trained four single-task policies for a pair of PiPER arms in MuJoCo. The tasks are adapted from [RoboParty’s INTACT-Zero demonstrations](https://roboparty.github.io/INTACT-Zero/). All results below are from simulation.
 
-我们采用经典 [ACT（Action Chunking with Transformers）](https://tonyzhaozh.github.io/aloha/) 的轻量实现，每项任务独立训练一份策略。模型未使用 JEPA 表征学习。“JEPA 积木”中的 JEPA 指四块积木要拼出的字母。
+Each policy uses a compact implementation of [Action Chunking with Transformers (ACT)](https://tonyzhaozh.github.io/aloha/). It has **10,989,134 trainable parameters (≈11M)**, including the posterior encoder used during training. This count excludes the frozen ResNet-18 visual backbone.
 
-每份 ACT 策略有 **10,989,134 个可训练参数（约 11M）**，包含仅在训练时使用的后验编码器，不含冻结的 ResNet-18 视觉骨干。
+In the block task, **JEPA** refers to the order of the four letter blocks. The policies do not use JEPA representation learning.
 
-[▶ 四任务仿真演示（MP4，2 分 39 秒，2 倍速）](media/demo.mp4)
+[Watch the four-task demo (MP4, 2 min 39 s, 2× speed)](media/demo.mp4)
 
-## 成功率
+## Success rates
 
-每项任务的三组测试共用 80 个初始场景。回合结束时连续 10 帧达标计为成功，四项任务共 960 回合。
+For each task, we used the same 80 initial scenes across all three conditions. This gave us **960 closed-loop episodes** in total. An episode counts as a success if the task criteria hold throughout the final 10 frames.
 
-| 任务 | 无外力 | 小幅干扰 | 强干扰 |
+| Task | No perturbation | Mild perturbation | Strong perturbation |
 | :--- | ---: | ---: | ---: |
-| JEPA 积木 | 72.5% | 48.8% | 21.3% |
-| 魔方 | 100% | 73.8% | 10.0% |
-| 双笔入杯 | 47.5% | 46.3% | 31.3% |
-| 左耳机入仓 | 56.3% | 37.5% | 16.3% |
-| **总体** | **69.1%** | **51.6%** | **19.7%** |
+| Arrange blocks to spell JEPA | 72.5% | 48.8% | 21.3% |
+| Turn one face of a Rubik’s Cube | 100% | 73.8% | 10.0% |
+| Place two markers in a cup | 47.5% | 46.3% | 31.3% |
+| Insert the left earbud and close the case | 56.3% | 37.5% | 16.3% |
+| **Overall** | **69.1%** | **51.6%** | **19.7%** |
 
-## 数据与权重
+## Datasets and checkpoints
 
-| 任务 | 轨迹数据 | ACT 权重 |
+| Task | Demonstrations | ACT checkpoint |
 | :--- | :--- | :--- |
-| JEPA 积木 | [jepa.h5](https://github.com/rippuzzle/11M-ACT/releases/download/v1.0/jepa.h5) | [jepa.pt](weights/jepa.pt) |
-| 魔方 | [cube.h5](https://github.com/rippuzzle/11M-ACT/releases/download/v1.0/cube.h5) | [cube.pt](weights/cube.pt) |
-| 双笔入杯 | [pen.h5](https://github.com/rippuzzle/11M-ACT/releases/download/v1.0/pen.h5) | [pen.pt](weights/pen.pt) |
-| 左耳机入仓 | [airpods.h5](https://github.com/rippuzzle/11M-ACT/releases/download/v1.0/airpods.h5) | [airpods.pt](weights/airpods.pt) |
+| Letter blocks | [jepa.h5](https://github.com/rippuzzle/11M-ACT/releases/download/v1.0/jepa.h5) | [jepa.pt](weights/jepa.pt) |
+| Rubik’s Cube | [cube.h5](https://github.com/rippuzzle/11M-ACT/releases/download/v1.0/cube.h5) | [cube.pt](weights/cube.pt) |
+| Two markers | [pen.h5](https://github.com/rippuzzle/11M-ACT/releases/download/v1.0/pen.h5) | [pen.pt](weights/pen.pt) |
+| Left earbud | [airpods.h5](https://github.com/rippuzzle/11M-ACT/releases/download/v1.0/airpods.h5) | [airpods.pt](weights/airpods.pt) |
 
-每组 800 条 20 Hz 仿真轨迹，按 640 / 80 / 80 划分训练、验证和留出集。HDF5 保存关节状态、动作、监督掩码、场景初态和目标。画面通过仿真环境渲染。上表成功率使用独立打包的[闭环测试集](test/)，其中包含配对初态和固定外力序列。
+Each HDF5 file contains **800 demonstrations sampled at 20 Hz**, with 640 for training, 80 for validation, and 80 held out. The files store joint positions, actions, supervision masks, initial scene states, and goals. The [MuJoCo environment](sim/) renders the images from the stored states.
 
-## 模型与仿真
+The [closed-loop test set](test/) provides the initial states and fixed external force sequences used for the results above. You can run the evaluation without downloading the demonstration files.
 
-[ACT](act.py) 输入左腕、顶部、右腕三路 160 × 120 RGB 和 14 维双臂关节状态，每次输出 32 步动作。首次加载时由 torchvision 下载 ResNet-18。
+## Running the simulation
 
-[MuJoCo 环境](sim/)可查看测试场景和回放示范。批量闭环评测使用 NVIDIA GPU 和 CUDA 13。
+The [policy](act.py) takes three 160 × 120 RGB views (left wrist, overhead, right wrist) and a 14-dimensional vector of joint positions and gripper widths. It predicts 32 action steps at a time. Torchvision downloads the ResNet-18 weights on first use.
+
+Install the dependencies and open a test scene from the repository root.
 
 ```bash
 pip install -r requirements.txt
 python -m sim jepa
+```
+
+To replay a demonstration, download `jepa.h5` from the table above, save it in the repository root, and run the following command.
+
+```bash
 python -m sim jepa --data jepa.h5 --index 0
+```
+
+Batch evaluation requires an NVIDIA GPU and CUDA 13. Use `--task` to select `jepa`, `cube`, `pen`, or `airpods`, and `--group` to select `clean`, `mild`, or `strong`. Omit both flags to run all 960 episodes.
+
+```bash
 python evaluate.py --task jepa --group clean
 python evaluate.py
 ```
-
-任务名为 `jepa`、`cube`、`pen`、`airpods`。测试组为 `clean`、`mild`、`strong`。
