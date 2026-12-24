@@ -1,6 +1,12 @@
 # 11M 的策略模型
 
-双臂 PiPER 的单任务 ACT。四项任务共用一套模型结构，各自加载一份权重。策略有 **10,989,134** 个参数，冻结的 ResNet-18 视觉骨干单独加载。
+四项任务改编自 [RoboParty 的 INTACT-Zero 研究演示](https://roboparty.github.io/INTACT-Zero/)。我们在 MuJoCo 中统一使用双臂 PiPER，完成字母积木排列、魔方转面、双笔入杯和左耳机入仓。
+
+我们采用经典 [ACT（Action Chunking with Transformers）](https://tonyzhaozh.github.io/aloha/) 的轻量实现，每项任务独立训练一份策略。模型未使用 JEPA 表征学习。“JEPA 积木”中的 JEPA 指四块积木要拼出的字母。
+
+每份 ACT 策略有 **10,989,134 个可训练参数（约 11M）**，包含仅在训练时使用的后验编码器，不含冻结的 ResNet-18 视觉骨干。
+
+[▶ 四任务仿真演示（MP4，2 分 39 秒，2 倍速）](media/demo.mp4)
 
 ## 成功率
 
