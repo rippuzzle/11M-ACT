@@ -1,0 +1,237 @@
+<mujoco model="airpods">
+  <compiler angle="radian" meshdir="lod" autolimits="true" inertiafromgeom="auto" />
+  <option timestep="0.0025" integrator="implicitfast" cone="elliptic" impratio="8" iterations="16" tolerance="1e-8" />
+  <default>
+    <geom solref="0.0055 1" solimp="0.93 0.98 0.001" friction="0.65 0.001 0.0001" condim="3" density="450" />
+  </default>
+  <visual>
+    <global offwidth="960" offheight="720" />
+  </visual>
+  <asset>
+    <mesh name="base_link" file="base_link.stl" />
+    <mesh name="link1" file="link1.stl" />
+    <mesh name="link2" file="link2.stl" />
+    <mesh name="link3" file="link3.stl" />
+    <mesh name="link4" file="link4.stl" />
+    <mesh name="link5" file="link5.stl" />
+    <mesh name="link6" file="link6.stl" />
+    <mesh name="gripper_base" file="gripper_base.stl" />
+    <mesh name="gripper_link1" file="gripper_link1.stl" />
+    <mesh name="gripper_link2" file="gripper_link2.stl" />
+  </asset>
+  <worldbody>
+    <light pos="0.2 -1 1.1" dir="-0.16 0.71 -0.7" diffuse="0.42 0.42 0.46" castshadow="false" />
+    <light pos="-0.35 -0.3 1.4" dir="0.3 0.2 -1" diffuse="0.72 0.72 0.72" />
+    <camera name="head" pos="0 -0.259 0.554" xyaxes="1 0 0 0 0.871 0.491" fovy="48" />
+    <camera name="overview" pos="0.465 -0.934 0.963" xyaxes="0.875 0.484 0 -0.351 0.635 0.688" fovy="43" />
+    <geom type="box" pos="0 -0.009 -0.025" size="0.625 0.339 0.025" rgba="0.07 0.28 0.62 1" name="desk" />
+    <geom type="box" pos="0 0.35 0.31" size="1.4 0.02 0.98" rgba="0.53 0.54 0.52 1" name="backdrop" contype="0" conaffinity="0" density="0" />
+    <geom type="box" pos="0 -0.264 0.003" size="0.319 0.066 0.003" rgba="0.044 0.05 0.059 1" name="rail" />
+    <geom type="box" pos="0 -0.308 0.289" size="0.018 0.018 0.283" rgba="0.53 0.55 0.58 1" name="post" />
+    <geom type="box" pos="0 -0.326 0.289" size="0.005 0.001 0.282" rgba="0.25 0.28 0.31 1" contype="0" conaffinity="0" density="0" />
+    <geom type="box" pos="0 -0.308 0.573" size="0.021 0.021 0.004" rgba="0.25 0.28 0.31 1" contype="0" conaffinity="0" density="0" />
+    <geom type="box" pos="0 -0.28 0.56" size="0.014 0.025 0.006" rgba="0.94 0.945 0.96 1" contype="0" conaffinity="0" density="0" />
+    <geom type="box" pos="0 -0.266 0.564" size="0.058 0.009 0.009" rgba="0.94 0.945 0.96 1" quat="0.9747941071 0.2231063621 0 0" contype="0" conaffinity="0" density="0" />
+    <geom type="box" pos="-0.117 -0.322 0.018" size="0.012 0.022 0.012" rgba="0.065 0.075 0.095 1" contype="0" conaffinity="0" density="0" />
+    <geom type="cylinder" pos="-0.117 -0.325 0.034" size="0.006 0.004" rgba="0.53 0.55 0.58 1" contype="0" conaffinity="0" density="0" />
+    <geom type="cylinder" pos="-0.292 -0.299 0.008" size="0.004 0.002" rgba="0.53 0.55 0.58 1" contype="0" conaffinity="0" density="0" />
+    <geom type="cylinder" pos="-0.292 -0.209 0.008" size="0.004 0.002" rgba="0.53 0.55 0.58 1" contype="0" conaffinity="0" density="0" />
+    <geom type="cylinder" pos="-0.2 -0.299 0.008" size="0.004 0.002" rgba="0.53 0.55 0.58 1" contype="0" conaffinity="0" density="0" />
+    <geom type="cylinder" pos="-0.2 -0.209 0.008" size="0.004 0.002" rgba="0.53 0.55 0.58 1" contype="0" conaffinity="0" density="0" />
+    <geom type="box" pos="0.117 -0.322 0.018" size="0.012 0.022 0.012" rgba="0.065 0.075 0.095 1" contype="0" conaffinity="0" density="0" />
+    <geom type="cylinder" pos="0.117 -0.325 0.034" size="0.006 0.004" rgba="0.53 0.55 0.58 1" contype="0" conaffinity="0" density="0" />
+    <geom type="cylinder" pos="0.2 -0.299 0.008" size="0.004 0.002" rgba="0.53 0.55 0.58 1" contype="0" conaffinity="0" density="0" />
+    <geom type="cylinder" pos="0.2 -0.209 0.008" size="0.004 0.002" rgba="0.53 0.55 0.58 1" contype="0" conaffinity="0" density="0" />
+    <geom type="cylinder" pos="0.292 -0.299 0.008" size="0.004 0.002" rgba="0.53 0.55 0.58 1" contype="0" conaffinity="0" density="0" />
+    <geom type="cylinder" pos="0.292 -0.209 0.008" size="0.004 0.002" rgba="0.53 0.55 0.58 1" contype="0" conaffinity="0" density="0" />
+    <body name="Lbase" pos="-0.246 -0.254 0.012" quat="0.7071067812 0 0 0.7071067812">
+      <geom type="mesh" rgba="0.065 0.075 0.095 1" mesh="base_link" contype="0" conaffinity="0" density="0" />
+      <geom type="cylinder" pos="0 0 -0.003" size="0.05 0.003" rgba="0.065 0.075 0.095 1" contype="0" conaffinity="0" density="0" />
+      <body name="L1" pos="0 0 0.123" quat="1 0 0 0" gravcomp="1">
+        <joint name="L1" axis="0 0 1" range="-2.6179938 2.6179938" armature="0.09" />
+        <inertial mass="0.71" pos="0.00032 -0.00041 -0.00348" fullinertia="0.00050027 0.00040879 0.00045802 0.00000078 0.00000626 0.00000462" />
+        <geom type="mesh" rgba="0.14 0.15 0.17 1" mesh="link1" contype="2" conaffinity="5" density="0" name="Larm1" />
+        <body name="L2" pos="0 0 0" quat="-0.04797095758 0.04797092106 0.7054776945 0.7054777108" gravcomp="1">
+          <joint name="L2" axis="0 0 1" range="0 3.1415926" armature="0.09" />
+          <inertial mass="1.16" pos="0.21852 -0.00861 0.00126" fullinertia="0.00111915 0.06763251 0.067559 0.00182916 0.00019233 0.00000767" />
+          <geom type="mesh" rgba="0.23 0.24 0.26 1" mesh="link2" contype="2" conaffinity="5" density="0" name="Larm2" />
+          <body name="L3" pos="0.28503 0 0" quat="-0.6240159903 0 0 0.7814115714" gravcomp="1">
+            <joint name="L3" axis="0 0 1" range="-2.9670597 0" armature="0.09" />
+            <inertial mass="0.5" pos="-0.01999 -0.14808 -0.00053" fullinertia="0.01347608 0.00046377 0.01363321 0.00161034 0.00000066 0.00000162" />
+            <geom type="mesh" rgba="0.09 0.1 0.12 1" mesh="link3" contype="2" conaffinity="5" density="0" name="Larm3" />
+            <body name="L4" pos="-0.02198 -0.25075 0" quat="0.7071067907 0.7071067717 0 0" gravcomp="1">
+              <joint name="L4" axis="0 0 1" range="-1.7453292 1.7453292" armature="0.09" />
+              <inertial mass="0.38" pos="0.00013 -0.00076 -0.00394" fullinertia="0.00017844 0.00018914 0.00014613 0.00000062 0.00000067 0.00000408" />
+              <geom type="mesh" rgba="0.14 0.15 0.17 1" mesh="link4" contype="2" conaffinity="5" density="0" name="Larm4" />
+              <body name="L5" pos="0 0 0" quat="0.7071067907 -0.7071067717 0 0" gravcomp="1">
+                <joint name="L5" axis="0 0 1" range="-1.2217304 1.2217304" armature="0.09" />
+                <inertial mass="0.383" pos="0.00018 -0.06104 -0.00227" fullinertia="0.00172318 0.00017936 0.00171172 0.00000259 0.00000010 0.00000990" />
+                <geom type="mesh" rgba="0.23 0.24 0.26 1" mesh="link5" contype="2" conaffinity="5" density="0" name="Larm5" />
+                <body name="L6" pos="8.8259E-05 -0.091 0" quat="0.7071067907 0.7071067717 0 0" gravcomp="1">
+                  <joint name="L6" axis="0 0 1" range="-2.9670597 2.9670597" armature="0.09" />
+                  <inertial mass="0.01655408133" pos="0.00134940815 0 -0.00344975303" fullinertia="1.52476803967e-6 1.51721319881e-6 2.84541364481e-6 0 1.0017156778e-7 0" />
+                  <geom type="mesh" rgba="0.09 0.1 0.12 1" mesh="link6" contype="2" conaffinity="5" density="0" name="Larm6" />
+                  <body name="Ltool" pos="0 0 0.0045" gravcomp="1">
+                    <inertial mass="0.39" pos="-0.01 0 0.035" diaginertia="0.00069 0.00077 0.00075" />
+                    <geom type="mesh" rgba="0.065 0.075 0.095 1" mesh="gripper_base" contype="2" conaffinity="5" density="0" name="Lpalm" />
+                    <site name="L" pos="0 0 0.13" size="0.001" rgba="0 0 0 0" />
+                    <camera name="Lwrist" pos="-0.067 0 0.059" xyaxes="0 -1 0 -0.887 0 0.462" fovy="75" />
+                    <geom type="box" pos="-0.048 0 0.029" size="0.023 0.015 0.006" rgba="0.94 0.945 0.96 1" contype="0" conaffinity="0" density="0" />
+                    <geom type="box" pos="-0.061 0 0.039" size="0.007 0.029 0.016" rgba="0.94 0.945 0.96 1" contype="0" conaffinity="0" density="0" />
+                    <geom type="box" pos="-0.073 0 0.047" size="0.01 0.041 0.009" rgba="0.78 0.8 0.82 1" name="Lhousing" quat="0.9713379749 0 0.2377026264 0" contype="2" conaffinity="5" />
+                    <geom type="box" pos="-0.082 -0.0228 0.052" size="0.0007 0.0005 0.004" rgba="0.25 0.28 0.31 1" quat="0.9713379749 0 0.2377026264 0" contype="0" conaffinity="0" density="0" />
+                    <geom type="box" pos="-0.082 -0.019 0.052" size="0.0007 0.0005 0.004" rgba="0.25 0.28 0.31 1" quat="0.9713379749 0 0.2377026264 0" contype="0" conaffinity="0" density="0" />
+                    <geom type="box" pos="-0.082 -0.0152 0.052" size="0.0007 0.0005 0.004" rgba="0.25 0.28 0.31 1" quat="0.9713379749 0 0.2377026264 0" contype="0" conaffinity="0" density="0" />
+                    <geom type="box" pos="-0.082 -0.0114 0.052" size="0.0007 0.0005 0.004" rgba="0.25 0.28 0.31 1" quat="0.9713379749 0 0.2377026264 0" contype="0" conaffinity="0" density="0" />
+                    <geom type="box" pos="-0.082 -0.0076 0.052" size="0.0007 0.0005 0.004" rgba="0.25 0.28 0.31 1" quat="0.9713379749 0 0.2377026264 0" contype="0" conaffinity="0" density="0" />
+                    <geom type="box" pos="-0.082 -0.0038 0.052" size="0.0007 0.0005 0.004" rgba="0.25 0.28 0.31 1" quat="0.9713379749 0 0.2377026264 0" contype="0" conaffinity="0" density="0" />
+                    <geom type="box" pos="-0.082 0 0.052" size="0.0007 0.0005 0.004" rgba="0.25 0.28 0.31 1" quat="0.9713379749 0 0.2377026264 0" contype="0" conaffinity="0" density="0" />
+                    <geom type="box" pos="-0.082 0.0038 0.052" size="0.0007 0.0005 0.004" rgba="0.25 0.28 0.31 1" quat="0.9713379749 0 0.2377026264 0" contype="0" conaffinity="0" density="0" />
+                    <geom type="box" pos="-0.082 0.0076 0.052" size="0.0007 0.0005 0.004" rgba="0.25 0.28 0.31 1" quat="0.9713379749 0 0.2377026264 0" contype="0" conaffinity="0" density="0" />
+                    <geom type="box" pos="-0.082 0.0114 0.052" size="0.0007 0.0005 0.004" rgba="0.25 0.28 0.31 1" quat="0.9713379749 0 0.2377026264 0" contype="0" conaffinity="0" density="0" />
+                    <geom type="box" pos="-0.082 0.0152 0.052" size="0.0007 0.0005 0.004" rgba="0.25 0.28 0.31 1" quat="0.9713379749 0 0.2377026264 0" contype="0" conaffinity="0" density="0" />
+                    <geom type="box" pos="-0.082 0.019 0.052" size="0.0007 0.0005 0.004" rgba="0.25 0.28 0.31 1" quat="0.9713379749 0 0.2377026264 0" contype="0" conaffinity="0" density="0" />
+                    <geom type="box" pos="-0.082 0.0228 0.052" size="0.0007 0.0005 0.004" rgba="0.25 0.28 0.31 1" quat="0.9713379749 0 0.2377026264 0" contype="0" conaffinity="0" density="0" />
+                    <body name="La" gravcomp="1">
+                      <joint name="La" type="slide" axis="0 -1 0" range="0 0.045" armature="0.015" />
+                      <inertial mass="0.048" pos="0 -0.008 0.108" diaginertia="4e-05 4e-05 1e-05" />
+                      <geom type="mesh" pos="0 0 0.138" rgba="0.065 0.075 0.095 1" mesh="gripper_link1" quat="0.7071067812 0.7071067812 0 0" contype="0" conaffinity="0" density="0" />
+                      <geom type="box" pos="0 -0.004 0.13" size="0.0055 0.004 0.0075" rgba="0.11 0.125 0.135 1" name="La" contype="8" conaffinity="29" priority="2" condim="6" friction="1.9 0.012 0.0013" />
+                      <geom type="box" pos="0 -0.009 0.094" size="0.008 0.005 0.019" rgba="0.065 0.075 0.095 1" name="Laback" contype="8" conaffinity="29" />
+                    </body>
+                    <body name="Lb" gravcomp="1">
+                      <joint name="Lb" type="slide" axis="0 1 0" range="0 0.045" armature="0.015" />
+                      <inertial mass="0.048" pos="0 0.008 0.108" diaginertia="4e-05 4e-05 1e-05" />
+                      <geom type="mesh" pos="0 0 0.138" rgba="0.065 0.075 0.095 1" mesh="gripper_link2" quat="4.329637285e-17 4.329637285e-17 0.7071067812 0.7071067812" contype="0" conaffinity="0" density="0" />
+                      <geom type="box" pos="0 0.004 0.13" size="0.0055 0.004 0.0075" rgba="0.11 0.125 0.135 1" name="Lb" contype="8" conaffinity="29" priority="2" condim="6" friction="1.9 0.012 0.0013" />
+                      <geom type="box" pos="0 0.009 0.094" size="0.008 0.005 0.019" rgba="0.065 0.075 0.095 1" name="Lbback" contype="8" conaffinity="29" />
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="Rbase" pos="0.246 -0.254 0.012" quat="0.7071067812 0 0 0.7071067812">
+      <geom type="mesh" rgba="0.065 0.075 0.095 1" mesh="base_link" contype="0" conaffinity="0" density="0" />
+      <geom type="cylinder" pos="0 0 -0.003" size="0.05 0.003" rgba="0.065 0.075 0.095 1" contype="0" conaffinity="0" density="0" />
+      <body name="R1" pos="0 0 0.123" quat="1 0 0 0" gravcomp="1">
+        <joint name="R1" axis="0 0 1" range="-2.6179938 2.6179938" armature="0.09" />
+        <inertial mass="0.71" pos="0.00032 -0.00041 -0.00348" fullinertia="0.00050027 0.00040879 0.00045802 0.00000078 0.00000626 0.00000462" />
+        <geom type="mesh" rgba="0.14 0.15 0.17 1" mesh="link1" contype="4" conaffinity="3" density="0" name="Rarm1" />
+        <body name="R2" pos="0 0 0" quat="-0.04797095758 0.04797092106 0.7054776945 0.7054777108" gravcomp="1">
+          <joint name="R2" axis="0 0 1" range="0 3.1415926" armature="0.09" />
+          <inertial mass="1.16" pos="0.21852 -0.00861 0.00126" fullinertia="0.00111915 0.06763251 0.067559 0.00182916 0.00019233 0.00000767" />
+          <geom type="mesh" rgba="0.23 0.24 0.26 1" mesh="link2" contype="4" conaffinity="3" density="0" name="Rarm2" />
+          <body name="R3" pos="0.28503 0 0" quat="-0.6240159903 0 0 0.7814115714" gravcomp="1">
+            <joint name="R3" axis="0 0 1" range="-2.9670597 0" armature="0.09" />
+            <inertial mass="0.5" pos="-0.01999 -0.14808 -0.00053" fullinertia="0.01347608 0.00046377 0.01363321 0.00161034 0.00000066 0.00000162" />
+            <geom type="mesh" rgba="0.09 0.1 0.12 1" mesh="link3" contype="4" conaffinity="3" density="0" name="Rarm3" />
+            <body name="R4" pos="-0.02198 -0.25075 0" quat="0.7071067907 0.7071067717 0 0" gravcomp="1">
+              <joint name="R4" axis="0 0 1" range="-1.7453292 1.7453292" armature="0.09" />
+              <inertial mass="0.38" pos="0.00013 -0.00076 -0.00394" fullinertia="0.00017844 0.00018914 0.00014613 0.00000062 0.00000067 0.00000408" />
+              <geom type="mesh" rgba="0.14 0.15 0.17 1" mesh="link4" contype="4" conaffinity="3" density="0" name="Rarm4" />
+              <body name="R5" pos="0 0 0" quat="0.7071067907 -0.7071067717 0 0" gravcomp="1">
+                <joint name="R5" axis="0 0 1" range="-1.2217304 1.2217304" armature="0.09" />
+                <inertial mass="0.383" pos="0.00018 -0.06104 -0.00227" fullinertia="0.00172318 0.00017936 0.00171172 0.00000259 0.00000010 0.00000990" />
+                <geom type="mesh" rgba="0.23 0.24 0.26 1" mesh="link5" contype="4" conaffinity="3" density="0" name="Rarm5" />
+                <body name="R6" pos="8.8259E-05 -0.091 0" quat="0.7071067907 0.7071067717 0 0" gravcomp="1">
+                  <joint name="R6" axis="0 0 1" range="-2.9670597 2.9670597" armature="0.09" />
+                  <inertial mass="0.01655408133" pos="0.00134940815 0 -0.00344975303" fullinertia="1.52476803967e-6 1.51721319881e-6 2.84541364481e-6 0 1.0017156778e-7 0" />
+                  <geom type="mesh" rgba="0.09 0.1 0.12 1" mesh="link6" contype="4" conaffinity="3" density="0" name="Rarm6" />
+                  <body name="Rtool" pos="0 0 0.0045" gravcomp="1">
+                    <inertial mass="0.39" pos="-0.01 0 0.035" diaginertia="0.00069 0.00077 0.00075" />
+                    <geom type="mesh" rgba="0.065 0.075 0.095 1" mesh="gripper_base" contype="4" conaffinity="3" density="0" name="Rpalm" />
+                    <site name="R" pos="0 0 0.13" size="0.001" rgba="0 0 0 0" />
+                    <camera name="Rwrist" pos="-0.067 0 0.059" xyaxes="0 -1 0 -0.887 0 0.462" fovy="75" />
+                    <geom type="box" pos="-0.048 0 0.029" size="0.023 0.015 0.006" rgba="0.94 0.945 0.96 1" contype="0" conaffinity="0" density="0" />
+                    <geom type="box" pos="-0.061 0 0.039" size="0.007 0.029 0.016" rgba="0.94 0.945 0.96 1" contype="0" conaffinity="0" density="0" />
+                    <geom type="box" pos="-0.073 0 0.047" size="0.01 0.041 0.009" rgba="0.78 0.8 0.82 1" name="Rhousing" quat="0.9713379749 0 0.2377026264 0" contype="4" conaffinity="3" />
+                    <geom type="box" pos="-0.082 -0.0228 0.052" size="0.0007 0.0005 0.004" rgba="0.25 0.28 0.31 1" quat="0.9713379749 0 0.2377026264 0" contype="0" conaffinity="0" density="0" />
+                    <geom type="box" pos="-0.082 -0.019 0.052" size="0.0007 0.0005 0.004" rgba="0.25 0.28 0.31 1" quat="0.9713379749 0 0.2377026264 0" contype="0" conaffinity="0" density="0" />
+                    <geom type="box" pos="-0.082 -0.0152 0.052" size="0.0007 0.0005 0.004" rgba="0.25 0.28 0.31 1" quat="0.9713379749 0 0.2377026264 0" contype="0" conaffinity="0" density="0" />
+                    <geom type="box" pos="-0.082 -0.0114 0.052" size="0.0007 0.0005 0.004" rgba="0.25 0.28 0.31 1" quat="0.9713379749 0 0.2377026264 0" contype="0" conaffinity="0" density="0" />
+                    <geom type="box" pos="-0.082 -0.0076 0.052" size="0.0007 0.0005 0.004" rgba="0.25 0.28 0.31 1" quat="0.9713379749 0 0.2377026264 0" contype="0" conaffinity="0" density="0" />
+                    <geom type="box" pos="-0.082 -0.0038 0.052" size="0.0007 0.0005 0.004" rgba="0.25 0.28 0.31 1" quat="0.9713379749 0 0.2377026264 0" contype="0" conaffinity="0" density="0" />
+                    <geom type="box" pos="-0.082 0 0.052" size="0.0007 0.0005 0.004" rgba="0.25 0.28 0.31 1" quat="0.9713379749 0 0.2377026264 0" contype="0" conaffinity="0" density="0" />
+                    <geom type="box" pos="-0.082 0.0038 0.052" size="0.0007 0.0005 0.004" rgba="0.25 0.28 0.31 1" quat="0.9713379749 0 0.2377026264 0" contype="0" conaffinity="0" density="0" />
+                    <geom type="box" pos="-0.082 0.0076 0.052" size="0.0007 0.0005 0.004" rgba="0.25 0.28 0.31 1" quat="0.9713379749 0 0.2377026264 0" contype="0" conaffinity="0" density="0" />
+                    <geom type="box" pos="-0.082 0.0114 0.052" size="0.0007 0.0005 0.004" rgba="0.25 0.28 0.31 1" quat="0.9713379749 0 0.2377026264 0" contype="0" conaffinity="0" density="0" />
+                    <geom type="box" pos="-0.082 0.0152 0.052" size="0.0007 0.0005 0.004" rgba="0.25 0.28 0.31 1" quat="0.9713379749 0 0.2377026264 0" contype="0" conaffinity="0" density="0" />
+                    <geom type="box" pos="-0.082 0.019 0.052" size="0.0007 0.0005 0.004" rgba="0.25 0.28 0.31 1" quat="0.9713379749 0 0.2377026264 0" contype="0" conaffinity="0" density="0" />
+                    <geom type="box" pos="-0.082 0.0228 0.052" size="0.0007 0.0005 0.004" rgba="0.25 0.28 0.31 1" quat="0.9713379749 0 0.2377026264 0" contype="0" conaffinity="0" density="0" />
+                    <body name="Ra" gravcomp="1">
+                      <joint name="Ra" type="slide" axis="0 -1 0" range="0 0.045" armature="0.015" />
+                      <inertial mass="0.048" pos="0 -0.008 0.108" diaginertia="4e-05 4e-05 1e-05" />
+                      <geom type="mesh" pos="0 0 0.138" rgba="0.065 0.075 0.095 1" mesh="gripper_link1" quat="0.7071067812 0.7071067812 0 0" contype="0" conaffinity="0" density="0" />
+                      <geom type="box" pos="0 -0.004 0.13" size="0.0055 0.004 0.0075" rgba="0.11 0.125 0.135 1" name="Ra" contype="16" conaffinity="27" priority="2" condim="6" friction="1.9 0.012 0.0013" />
+                      <geom type="box" pos="0 -0.009 0.094" size="0.008 0.005 0.019" rgba="0.065 0.075 0.095 1" name="Raback" contype="16" conaffinity="27" />
+                    </body>
+                    <body name="Rb" gravcomp="1">
+                      <joint name="Rb" type="slide" axis="0 1 0" range="0 0.045" armature="0.015" />
+                      <inertial mass="0.048" pos="0 0.008 0.108" diaginertia="4e-05 4e-05 1e-05" />
+                      <geom type="mesh" pos="0 0 0.138" rgba="0.065 0.075 0.095 1" mesh="gripper_link2" quat="4.329637285e-17 4.329637285e-17 0.7071067812 0.7071067812" contype="0" conaffinity="0" density="0" />
+                      <geom type="box" pos="0 0.004 0.13" size="0.0055 0.004 0.0075" rgba="0.11 0.125 0.135 1" name="Rb" contype="16" conaffinity="27" priority="2" condim="6" friction="1.9 0.012 0.0013" />
+                      <geom type="box" pos="0 0.009 0.094" size="0.008 0.005 0.019" rgba="0.065 0.075 0.095 1" name="Rbback" contype="16" conaffinity="27" />
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="ear" pos="0.14 0 0.009">
+      <freejoint name="ear" />
+      <inertial mass="0.006" pos="0 0 0" diaginertia="3.2e-07 8.9e-07 8.9e-07" />
+      <geom type="box" pos="0.005 0 0" size="0.008 0.008 0.008" rgba="1 1 1 0" />
+      <geom type="ellipsoid" pos="0.006 0 0" size="0.011 0.0087 0.0086" rgba="0.94 0.945 0.96 1" contype="0" conaffinity="0" density="0" />
+      <geom type="cylinder" pos="-0.009 0 -0.0035" size="0.004 0.012" rgba="0.94 0.945 0.96 1" quat="0.7071067812 0 0.7071067812 0" contype="0" conaffinity="0" density="0" />
+      <geom type="box" pos="-0.01 0 -0.004" size="0.011 0.0038 0.0038" rgba="1 1 1 0" />
+      <geom type="ellipsoid" pos="0.006 -0.007 0" size="0.004 0.002 0.004" rgba="0.065 0.075 0.095 1" contype="0" conaffinity="0" density="0" />
+      <geom type="ellipsoid" pos="0.012 -0.002 0.006" size="0.003 0.0017 0.0016" rgba="0.065 0.075 0.095 1" contype="0" conaffinity="0" density="0" />
+    </body>
+    <body name="case" pos="-0.034 0.046 0">
+      <geom type="box" pos="0 0 0.003" size="0.047 0.032 0.003" rgba="0.25 0.28 0.31 1" />
+      <geom type="box" pos="0 0 0.007" size="0.033 0.023 0.001" rgba="0.94 0.945 0.96 1" />
+      <geom type="box" pos="-0.031 0 0.019" size="0.002 0.023 0.011" rgba="0.94 0.945 0.96 1" />
+      <geom type="box" pos="0 0 0.019" size="0.002 0.023 0.011" rgba="0.94 0.945 0.96 1" />
+      <geom type="box" pos="0.031 0 0.019" size="0.002 0.023 0.011" rgba="0.94 0.945 0.96 1" />
+      <geom type="box" pos="0 -0.021 0.019" size="0.033 0.002 0.011" rgba="0.94 0.945 0.96 1" />
+      <geom type="box" pos="0 0.021 0.019" size="0.033 0.002 0.011" rgba="0.94 0.945 0.96 1" />
+      <geom type="box" pos="-0.026 0 0.0155" size="0.003 0.018 0.0075" rgba="0.94 0.945 0.96 1" />
+      <geom type="box" pos="-0.0155 -0.013 0.0155" size="0.0075 0.0055 0.0075" rgba="0.94 0.945 0.96 1" />
+      <geom type="box" pos="-0.005 0 0.0155" size="0.003 0.018 0.0075" rgba="0.94 0.945 0.96 1" />
+      <geom type="box" pos="-0.0155 0.013 0.0155" size="0.0075 0.0055 0.0075" rgba="0.94 0.945 0.96 1" />
+      <geom type="ellipsoid" pos="0.015 0 0.033" size="0.009 0.009 0.007" rgba="0.94 0.945 0.96 1" contype="0" conaffinity="0" density="0" />
+      <body name="lid" pos="0 0.025 0.047">
+        <joint name="hinge" axis="1 0 0" range="-0.13 1.571" damping="0.00065" frictionloss="0.00055" />
+        <geom type="box" pos="0 0 0.025" size="0.033 0.0035 0.025" rgba="0.94 0.945 0.96 1" mass="0.013" />
+        <geom type="box" pos="0 0.0036 0.025" size="0.027 0.0004 0.012" rgba="0.845 0.85 0.88 1" contype="0" conaffinity="0" density="0" />
+        <geom type="ellipsoid" pos="-0.015 -0.0035 0.025" size="0.011 0.001 0.009" rgba="0.78 0.8 0.84 1" contype="0" conaffinity="0" density="0" />
+        <geom type="ellipsoid" pos="0.015 -0.0035 0.025" size="0.011 0.001 0.009" rgba="0.78 0.8 0.84 1" contype="0" conaffinity="0" density="0" />
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position joint="L1" name="L1" kp="2100" kv="42" ctrlrange="-2.6179938 2.6179938" />
+    <position joint="L2" name="L2" kp="2100" kv="42" ctrlrange="0 3.1415926" />
+    <position joint="L3" name="L3" kp="2100" kv="42" ctrlrange="-2.9670597 0" />
+    <position joint="L4" name="L4" kp="2100" kv="42" ctrlrange="-1.7453292 1.7453292" />
+    <position joint="L5" name="L5" kp="2100" kv="42" ctrlrange="-1.2217304 1.2217304" />
+    <position joint="L6" name="L6" kp="2100" kv="42" ctrlrange="-2.9670597 2.9670597" />
+    <position joint="La" name="La" kp="1350" kv="17" ctrlrange="0 0.045" forcerange="-10 10" />
+    <position joint="Lb" name="Lb" kp="1350" kv="17" ctrlrange="0 0.045" forcerange="-10 10" />
+    <position joint="R1" name="R1" kp="2100" kv="42" ctrlrange="-2.6179938 2.6179938" />
+    <position joint="R2" name="R2" kp="2100" kv="42" ctrlrange="0 3.1415926" />
+    <position joint="R3" name="R3" kp="2100" kv="42" ctrlrange="-2.9670597 0" />
+    <position joint="R4" name="R4" kp="2100" kv="42" ctrlrange="-1.7453292 1.7453292" />
+    <position joint="R5" name="R5" kp="2100" kv="42" ctrlrange="-1.2217304 1.2217304" />
+    <position joint="R6" name="R6" kp="2100" kv="42" ctrlrange="-2.9670597 2.9670597" />
+    <position joint="Ra" name="Ra" kp="1350" kv="17" ctrlrange="0 0.045" forcerange="-10 10" />
+    <position joint="Rb" name="Rb" kp="1350" kv="17" ctrlrange="0 0.045" forcerange="-10 10" />
+  </actuator>
+</mujoco>

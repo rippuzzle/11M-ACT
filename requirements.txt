@@ -1,0 +1,8 @@
+torch==2.9.1
+torchvision==0.24.1
+numpy==2.4.6
+mujoco==4.2.0
+h5py
+opencv-python-headless==5.1.0.95
+trimesh==5.2.6
+cupy-cuda13x==14.3.0
